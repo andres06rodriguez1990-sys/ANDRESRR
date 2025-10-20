@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detector de Somnolencia</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@latest/dist/mobilenet.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Detector de Somnolencia</h1>
+            <p class="subtitle">Mantente despierto y seguro</p>
+        </header>
+
+        <main class="main-content">
+            <div class="camera-section">
+                <div class="camera-container">
+                    <video id="video" autoplay muted playsinline></video>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                </div>
+                
+                <div class="status-section">
+                    <div class="status-indicator" id="statusIndicator">
+                        <div class="status-dot" id="statusDot"></div>
+                        <span class="status-text" id="statusText">Iniciando...</span>
+                    </div>
+                    
+                    <div class="confidence-bar">
+                        <div class="confidence-label">Confianza:</div>
+                        <div class="confidence-value" id="confidenceValue">0%</div>
+                        <div class="confidence-track">
+                            <div class="confidence-fill" id="confidenceFill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary">Iniciar Detección</button>
+                <button id="stopBtn" class="btn btn-secondary" disabled>Detener</button>
+                <button id="testAlarmBtn" class="btn btn-test">Probar Alarma</button>
+            </div>
+
+            <div class="alarm-settings">
+                <h3>Configuración de Alarma</h3>
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <label for="alarmType">Tipo de Alarma:</label>
+                        <select id="alarmType" class="setting-select">
+                            <option value="emergency">Emergencia (Recomendado)</option>
+                            <option value="siren">Sirena</option>
+                            <option value="beep">Bip Simple</option>
+                            <option value="pulse">Pulso</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label for="alarmVolume">Volumen:</label>
+                        <input type="range" id="alarmVolume" min="0.1" max="1" step="0.1" value="0.5" class="volume-slider">
+                        <span id="volumeValue">50%</span>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label for="progressiveAlarm">
+                            <input type="checkbox" id="progressiveAlarm" checked>
+                            Alarma Progresiva
+                        </label>
+                        <small>La alarma se intensifica si continúa la somnolencia</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-card">
+                    <h3>¿Cómo funciona?</h3>
+                    <p>El sistema utiliza inteligencia artificial para analizar tu rostro en tiempo real y detectar signos de somnolencia.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Características</h3>
+                    <ul>
+                        <li>Detección en tiempo real</li>
+                        <li>Alarma sonora automática</li>
+                        <li>Interfaz responsiva</li>
+                        <li>Indicadores visuales claros</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Detector de Somnolencia. Mantente seguro en la carretera.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
